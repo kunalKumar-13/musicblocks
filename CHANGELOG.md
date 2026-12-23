@@ -8,6 +8,10 @@ commit messages on `master`. To get an entry here, write a Conventional
 Commit (`feat:`, `fix:`, `perf:`, `docs:`, `revert:`); see
 [CONTRIBUTING.md](CONTRIBUTING.md#releases-and-the-changelog).
 
+## 3.9.0 (2026-12-23)
+
+**Full Changelog**: https://github.com/kunalKumar-13/musicblocks/compare/v3.8.0...v3.9.0
+
 ## 3.8.0 (2026-09-15)
 
 ## What's Changed
