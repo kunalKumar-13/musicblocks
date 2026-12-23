@@ -31,7 +31,7 @@ name: Release Please
 
 on:
     push:
-        branches: [master]
+        branches: [release-dryrun2]
     workflow_dispatch:
 
 # Least privilege by default; the job below opts into what it needs.
@@ -50,7 +50,7 @@ jobs:
         runs-on: ubuntu-latest
         timeout-minutes: 30
         # Skip on forks: the action needs write access to this repository.
-        if: github.repository == 'sugarlabs/musicblocks'
+        if: github.repository == 'kunalKumar-13/musicblocks'
         permissions:
             contents: write # create tags, releases, and the release commit
             pull-requests: write # open and update the release PR
@@ -103,7 +103,7 @@ jobs:
                   # key in release-please-config.json, whose schema sets
                   # additionalProperties: false. Keep in sync with the `on:`
                   # trigger above.
-                  target-branch: master
+                  target-branch: release-dryrun2
 
     # Runs only on the push that merges the release PR (see the note above
     # about GITHUB_TOKEN not chaining). It publishes the container image for
