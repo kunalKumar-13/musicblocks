@@ -10,7 +10,7 @@
 // Foundation, 51 Franklin Street, Suite 500 Boston, MA 02110-1335 USA
 
 /*
-   globals createjs, _THIS_IS_TURTLE_BLOCKS_
+   globals createjs, Tween, Ease, _THIS_IS_TURTLE_BLOCKS_
 */
 
 /*
@@ -153,16 +153,16 @@ const showMaterialHighlight = (x, y, r, event, scale, stage) => {
 
     stage.addChild(circles.highlight, circles.active);
 
-    createjs.Tween.get(circles.active)
+    Tween.get(circles.active)
         .to({
             scaleX: 0.3,
             scaleY: 0.3,
             x: event.rawX / scale,
             y: event.rawY / scale
         })
-        .to({ scaleX: 1, scaleY: 1, x: x, y: y }, 200, createjs.Ease.circInOut);
+        .to({ scaleX: 1, scaleY: 1, x: x, y: y }, 200, Ease.circInOut);
 
-    createjs.Tween.get(circles.active).to({ alpha: 0.05 }).to({ alpha: 0.3 }, 150);
+    Tween.get(circles.active).to({ alpha: 0.05 }).to({ alpha: 0.3 }, 150);
     return circles;
 };
 
@@ -179,8 +179,8 @@ const hideButtonHighlight = (circles, stage, timerManager) => {
         return;
     }
 
-    createjs.Tween.get(circles.active).to({ alpha: 0 }, 200);
-    createjs.Tween.get(circles.highlight).to({ alpha: 0 }, 400);
+    Tween.get(circles.active).to({ alpha: 0 }, 200);
+    Tween.get(circles.highlight).to({ alpha: 0 }, 400);
     const cleanup = () => {
         stage.removeChild(circles.active, circles.highlight);
     };

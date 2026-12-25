@@ -55,14 +55,15 @@ global.createjs = {
         alpha: 0,
         x: 0,
         y: 0
-    })),
-    Tween: {
-        get: jest.fn(() => ({
-            to: jest.fn().mockReturnThis()
-        }))
-    },
-    Ease: { circInOut: jest.fn() }
+    }))
 };
+
+global.Tween = {
+    get: jest.fn(() => ({
+        to: jest.fn().mockReturnThis()
+    }))
+};
+global.Ease = { circInOut: jest.fn() };
 
 describe("artwork.js Test Suite", () => {
     describe("Highlight and Display Helpers", () => {

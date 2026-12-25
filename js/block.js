@@ -14,7 +14,7 @@
 
    addTemperamentToDictionary, base64Encode,
    ACCIDENTALLABELS, ACCIDENTALNAMES, blockBlocks, COLLAPSEBUTTON, COLLAPSETEXTX, COLLAPSETEXTY,
-   createjs, DEFAULTACCIDENTAL, DEFAULTDRUM, DEFAULTEFFECT,
+   createjs, Tween, DEFAULTACCIDENTAL, DEFAULTDRUM, DEFAULTEFFECT,
    DEFAULTFILTERTYPE, DEFAULTINTERVAL, DEFAULTINVERT, DEFAULTMODE,
    DEFAULTNOISE, DEFAULTOSCILLATORTYPE, DEFAULTTEMPERAMENT,
    announceToScreenReader, DEFAULTVOICE, DEGREES, delayExecution, deleteTemperamentFromList,
@@ -433,7 +433,7 @@ class Block {
             }
 
             block._trashHoverScaled = isOverTrash;
-            createjs.Tween.get(block.container, { override: true }).to(
+            Tween.get(block.container, { override: true }).to(
                 { x: targetX, y: targetY, scaleX: targetScaleX, scaleY: targetScaleY },
                 duration
             );

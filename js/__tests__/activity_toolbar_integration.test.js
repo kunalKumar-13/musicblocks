@@ -18,10 +18,8 @@ const { loadActivitySandbox } = require("./helpers/activity-vm-sandbox");
 const loadActivityClass = (overrides = {}) =>
     loadActivitySandbox({
         overrides: {
-            createjs: {
-                Tween: {
-                    hasActiveTweens: jest.fn(() => false)
-                }
+            Tween: {
+                hasActiveTweens: jest.fn(() => false)
             },
             requestAnimationFrame: (...args) => global.requestAnimationFrame(...args),
             cancelAnimationFrame: (...args) => global.cancelAnimationFrame(...args),

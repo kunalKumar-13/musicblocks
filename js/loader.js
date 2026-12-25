@@ -49,9 +49,8 @@ requirejs.config({
         "easeljs.min": {
             exports: "createjs"
         },
-        "tweenjs.min": {
-            deps: ["easeljs.min"],
-            exports: "createjs"
+        "utils/tween": {
+            exports: "Tween"
         },
         "Tone": {
             exports: "Tone"
@@ -442,7 +441,6 @@ requirejs.config({
         "raphael": "lib/raphael.min",
         "wheelnav": "lib/wheelnav",
         "easeljs.min": "lib/easeljs.min",
-        "tweenjs.min": "lib/tweenjs.min",
         "prefixfree.min": "lib/prefixfree.min",
         "howler": "lib/howler",
         "Chart": "lib/Chart",
@@ -792,8 +790,8 @@ const startMusicBlocks = function (i18next, i18nextHttpBackend) {
 
             // Two-phase bootstrap: load core modules first, then application modules.
             //
-            // Nothing is awaited here for createjs. index.html has no easeljs or
-            // tweenjs script tag, so window.createjs is not set before this point;
+            // Nothing is awaited here for createjs. index.html has no easeljs
+            // script tag, so window.createjs is not set before this point;
             // it appears only once RequireJS resolves easeljs.min, which happens
             // below as part of CORE_BOOTSTRAP_MODULES. Polling for it first meant
             // every page load sat through the full retry budget before starting
@@ -805,7 +803,6 @@ const startMusicBlocks = function (i18next, i18nextHttpBackend) {
             // loaded normally from its configured path.
             const PRELOADED_SCRIPTS = [
                 { name: "easeljs.min", export: () => window.createjs },
-                { name: "tweenjs.min", export: () => window.createjs },
                 { name: "jquery", export: () => window.jQuery },
                 { name: "jquery-ui", export: () => window.jQuery.ui },
                 { name: "materialize", export: () => window.Materialize || window.M },
@@ -827,7 +824,7 @@ const startMusicBlocks = function (i18next, i18nextHttpBackend) {
 
             const CORE_BOOTSTRAP_MODULES = [
                 "easeljs.min",
-                "tweenjs.min",
+                "utils/tween",
                 "utils/utils-logic",
                 "utils/platformstyle",
                 "utils/dom-helpers",
@@ -858,9 +855,7 @@ const startMusicBlocks = function (i18next, i18nextHttpBackend) {
                         "loader.core_modules.ready"
                     );
                     if (typeof window.createjs === "undefined") {
-                        console.error(
-                            "FATAL: createjs (EaselJS/TweenJS) not found. Cannot proceed."
-                        );
+                        console.error("FATAL: createjs (EaselJS) not found. Cannot proceed.");
                         alert(t_("Failed to load EaselJS. Please refresh the page."));
                         return;
                     }

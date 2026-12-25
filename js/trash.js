@@ -14,7 +14,7 @@
 // trash and hidden. There is a menu button that can be used to
 // restore trash.
 
-/* global createjs, platformColor, BORDER, TRASHICON, TRASH_LID_ICON, TRASH_BODY_ICON, last, base64Encode, _, ManagedTimer */
+/* global createjs, Tween, platformColor, BORDER, TRASHICON, TRASH_LID_ICON, TRASH_BODY_ICON, last, base64Encode, _, ManagedTimer */
 
 /* exported Trashcan */
 
@@ -356,7 +356,7 @@ class Trashcan {
             this._hoverBgShape.visible = false;
             this._hoverBgShape.alpha = 0;
         }
-        createjs.Tween.get(this._container).to({ alpha: 0 }, 200).set({ visible: false });
+        Tween.get(this._container).to({ alpha: 0 }, 200).set({ visible: false });
     }
 
     /**
@@ -365,9 +365,7 @@ class Trashcan {
      */
     show() {
         this.stopHighlightAnimation();
-        createjs.Tween.get(this._container)
-            .to({ alpha: 0.0, visible: true })
-            .to({ alpha: 1.0 }, 200);
+        Tween.get(this._container).to({ alpha: 0.0, visible: true }).to({ alpha: 1.0 }, 200);
     }
 
     /**
@@ -417,15 +415,15 @@ class Trashcan {
         if (this._hoverBgShape) {
             this._updateHoverBg();
             this._hoverBgShape.visible = true;
-            if (typeof createjs !== "undefined" && createjs.Tween) {
-                createjs.Tween.get(this._hoverBgShape, { override: true }).to({ alpha: 1.0 }, 150);
+            if (typeof Tween !== "undefined") {
+                Tween.get(this._hoverBgShape, { override: true }).to({ alpha: 1.0 }, 150);
             } else {
                 this._hoverBgShape.alpha = 1.0;
             }
         }
 
-        if (this._lidContainer && typeof createjs !== "undefined" && createjs.Tween) {
-            createjs.Tween.get(this._lidContainer, { override: true }).to(
+        if (this._lidContainer && typeof Tween !== "undefined") {
+            Tween.get(this._lidContainer, { override: true }).to(
                 { rotation: -20, y: (this._lidOriginalY ?? 0) - 5 },
                 180
             );
@@ -451,8 +449,8 @@ class Trashcan {
         this._highlightPower = 255;
 
         if (this._hoverBgShape) {
-            if (typeof createjs !== "undefined" && createjs.Tween) {
-                createjs.Tween.get(this._hoverBgShape, { override: true })
+            if (typeof Tween !== "undefined") {
+                Tween.get(this._hoverBgShape, { override: true })
                     .to({ alpha: 0.0 }, 150)
                     .set({ visible: false });
             } else {
@@ -461,8 +459,8 @@ class Trashcan {
             }
         }
 
-        if (this._lidContainer && typeof createjs !== "undefined" && createjs.Tween) {
-            createjs.Tween.get(this._lidContainer, { override: true }).to(
+        if (this._lidContainer && typeof Tween !== "undefined") {
+            Tween.get(this._lidContainer, { override: true }).to(
                 { rotation: 0, y: this._lidOriginalY ?? 0 },
                 150
             );

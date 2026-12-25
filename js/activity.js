@@ -28,7 +28,7 @@ try {
 /*
    global
 
-   ALTO, analyzeProject, BASS, BIGGERBUTTON, BIGGERDISABLEBUTTON, debugLog,
+   ALTO, analyzeProject, BASS, Tween, BIGGERBUTTON, BIGGERDISABLEBUTTON, debugLog,
    ErrorHandler, ActivityContext,
    Boundary, CARTESIAN, changeImage, closeWidgets, doRecordButton, setupActivityRecorder,
    setupGridController, setupGridRenderer, setupPluginController, setupToolbarController, setupAlertController, setupAlertRenderer, setupPaletteLoader, PluginDialog,
@@ -90,7 +90,7 @@ const RESPONSIVE_BREAKPOINT_MOBILE = 600;
 let MYDEFINES = [
     "utils/platformstyle",
     "easeljs.min",
-    "tweenjs.min",
+    "utils/tween",
     "howler",
     // p5.min, p5-sound-adapter, and p5.dom.min are NOT loaded eagerly.
     // They are only needed by the JS-export feature and will be loaded
@@ -669,7 +669,7 @@ class Activity {
                 if (!this._renderLoopRunning) return;
 
                 if (this.stage) {
-                    const hasActiveTweens = createjs.Tween.hasActiveTweens();
+                    const hasActiveTweens = Tween.hasActiveTweens();
                     const hasActiveGifs = this.gifAnimator && this.gifAnimator.getActiveCount() > 0;
                     const isInteracting =
                         this.selectionController.isDragging || this.selectionController.isSelecting;
@@ -2427,7 +2427,7 @@ class Activity {
          * animation frame when an event handler indicates a change has happened.
          */
         this.__tick = event => {
-            if (this.update || createjs.Tween.hasActiveTweens()) {
+            if (this.update || Tween.hasActiveTweens()) {
                 this.update = false;
                 this.stageDirty = true;
             }

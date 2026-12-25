@@ -36,6 +36,5 @@ If you need to view or modify the original source code, it's best to refer to th
 | 24  | `sw.js`                               | Service worker support script            | [sw.js]() (Upstream link TBD)                                                                        |
 | 25  | `text.js`                             | RequireJS text resource loader           | [text](https://github.com/requirejs/text) <!-- Used in MB: v2.0.10, Latest: v2.0.16 -->              |
 | 26  | `Tone.js`                             | Web audio synthesis and scheduling       | [Tone.js](https://github.com/Tonejs/Tone.js) <!-- Used in MB: Not specified; Latest: v14.7.39 -->    |
-| 27  | `tweenjs.min.js`                      | CreateJS tweening and animation          | [TweenJS](https://github.com/CreateJS/TweenJS)                                                       |
-| 28  | `webL10n.js` & `webL10n.sugarizer.js` | Localization helper                      | [webL10n](https://github.com/fabi1cazenave/webL10n)                                                  |
-| 29  | `wheelnav.js`                         | Radial menu and wheel navigation UI      | [wheelnav](https://github.com/softwaretailoring/wheelnav)                                            |
+| 27  | `webL10n.js` & `webL10n.sugarizer.js` | Localization helper                      | [webL10n](https://github.com/fabi1cazenave/webL10n)                                                  |
+| 28  | `wheelnav.js`                         | Radial menu and wheel navigation UI      | [wheelnav](https://github.com/softwaretailoring/wheelnav)                                            |

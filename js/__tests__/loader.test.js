@@ -99,8 +99,8 @@ describe("loader.js coverage", () => {
                 waitSeconds: 0,
                 paths: expect.any(Object),
                 shim: expect.objectContaining({
-                    "tweenjs.min": expect.objectContaining({
-                        deps: ["easeljs.min"]
+                    "utils/tween": expect.objectContaining({
+                        exports: "Tween"
                     })
                 })
             })

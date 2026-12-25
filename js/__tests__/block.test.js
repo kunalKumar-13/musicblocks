@@ -88,12 +88,13 @@ global.createjs = {
     })),
     Text: jest.fn().mockImplementation(() => ({
         visible: true
-    })),
-    Tween: {
-        get: jest.fn().mockReturnValue({
-            to: jest.fn().mockReturnThis()
-        })
-    }
+    }))
+};
+
+global.Tween = {
+    get: jest.fn().mockReturnValue({
+        to: jest.fn().mockReturnThis()
+    })
 };
 
 // Mock DOM/Common utils
@@ -5009,7 +5010,7 @@ describe("Block Foundation", () => {
             groupedBlock.container = { x: 200, y: 140, scaleX: 2, scaleY: 3 };
             const blockTween = { to: jest.fn().mockReturnThis() };
             const groupedBlockTween = { to: jest.fn().mockReturnThis() };
-            createjs.Tween.get
+            Tween.get
                 .mockImplementationOnce(target => {
                     blockTween.target = target;
                     return blockTween;
@@ -5021,11 +5022,11 @@ describe("Block Foundation", () => {
 
             block._setDragGroupTrashHoverScale(true, 0, 0, true);
 
-            expect(createjs.Tween.get).toHaveBeenCalledTimes(2);
-            expect(createjs.Tween.get).toHaveBeenNthCalledWith(1, block.container, {
+            expect(Tween.get).toHaveBeenCalledTimes(2);
+            expect(Tween.get).toHaveBeenNthCalledWith(1, block.container, {
                 override: true
             });
-            expect(createjs.Tween.get).toHaveBeenNthCalledWith(2, groupedBlock.container, {
+            expect(Tween.get).toHaveBeenNthCalledWith(2, groupedBlock.container, {
                 override: true
             });
             expect(blockTween.target).toBe(block.container);
@@ -5050,11 +5051,11 @@ describe("Block Foundation", () => {
             block.container = { x: 80, y: 60, scaleX: 1.5, scaleY: 2 };
 
             block._setDragGroupTrashHoverScale(true, 10, 20, true);
-            createjs.Tween.get.mockClear();
+            Tween.get.mockClear();
             block._setDragGroupTrashHoverScale(false, 0, 0, true);
 
-            expect(createjs.Tween.get).toHaveBeenCalledTimes(1);
-            expect(createjs.Tween.get.mock.results[0].value.to).toHaveBeenCalledWith(
+            expect(Tween.get).toHaveBeenCalledTimes(1);
+            expect(Tween.get.mock.results[0].value.to).toHaveBeenCalledWith(
                 { x: 90, y: 80, scaleX: 1.5, scaleY: 2 },
                 0
             );
@@ -5071,7 +5072,7 @@ describe("Block Foundation", () => {
 
             block._setDragGroupTrashHoverScale(true);
 
-            expect(createjs.Tween.get).not.toHaveBeenCalled();
+            expect(Tween.get).not.toHaveBeenCalled();
             expect(block.activity.refreshCanvas).not.toHaveBeenCalled();
         });
     });

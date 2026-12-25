@@ -57,12 +57,6 @@ const mockCreatejs = {
         y: 0,
         getBounds: jest.fn(() => ({ width: 100 }))
     })),
-    Tween: {
-        get: jest.fn(() => ({
-            to: mockTo,
-            set: mockSet
-        }))
-    },
     Shape: jest.fn(() => ({
         graphics: {
             beginFill: jest.fn().mockReturnThis(),
@@ -77,6 +71,12 @@ const mockCreatejs = {
     }))
 };
 global.createjs = mockCreatejs;
+global.Tween = {
+    get: jest.fn(() => ({
+        to: mockTo,
+        set: mockSet
+    }))
+};
 global.platformColor = {
     trashActive: "red",
     trashBorder: "blue"
@@ -160,14 +160,14 @@ describe("Trashcan Class", () => {
 
     it("should hide the trashcan using animation", () => {
         trashcan.hide();
-        expect(mockCreatejs.Tween.get).toHaveBeenCalledWith(trashcan._container);
+        expect(Tween.get).toHaveBeenCalledWith(trashcan._container);
         expect(mockTo).toHaveBeenCalledWith({ alpha: 0 }, 200);
         expect(mockSet).toHaveBeenCalledWith({ visible: false });
     });
 
     it("should show the trashcan using animation", () => {
         trashcan.show();
-        expect(mockCreatejs.Tween.get).toHaveBeenCalledWith(trashcan._container);
+        expect(Tween.get).toHaveBeenCalledWith(trashcan._container);
         expect(mockTo).toHaveBeenCalledWith({ alpha: 0.0, visible: true });
         expect(mockTo).toHaveBeenCalledWith({ alpha: 1.0 }, 200);
     });
@@ -582,10 +582,10 @@ describe("interactive lid open and delete glow affordance", () => {
             trashcan._lidContainer = { rotation: 0, y: 0 };
             trashcan.startHighlightAnimation();
 
-            expect(createjs.Tween.get).toHaveBeenCalledWith(trashcan._hoverBgShape, {
+            expect(Tween.get).toHaveBeenCalledWith(trashcan._hoverBgShape, {
                 override: true
             });
-            expect(createjs.Tween.get).toHaveBeenCalledWith(trashcan._lidContainer, {
+            expect(Tween.get).toHaveBeenCalledWith(trashcan._lidContainer, {
                 override: true
             });
             expect(mockTo).toHaveBeenCalledWith(expect.objectContaining({ alpha: 1 }), 150);
@@ -602,10 +602,10 @@ describe("interactive lid open and delete glow affordance", () => {
 
             trashcan.stopHighlightAnimation();
 
-            expect(createjs.Tween.get).toHaveBeenCalledWith(trashcan._hoverBgShape, {
+            expect(Tween.get).toHaveBeenCalledWith(trashcan._hoverBgShape, {
                 override: true
             });
-            expect(createjs.Tween.get).toHaveBeenCalledWith(trashcan._lidContainer, {
+            expect(Tween.get).toHaveBeenCalledWith(trashcan._lidContainer, {
                 override: true
             });
             expect(mockTo).toHaveBeenCalledWith(expect.objectContaining({ alpha: 0 }), 150);
